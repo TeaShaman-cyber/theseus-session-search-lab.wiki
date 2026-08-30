@@ -24,13 +24,34 @@ A failed integrity check is a failed import, not a warning.
 
 ## Coverage
 
-Completeness must be explicit. A capture with an earlier page is classified as partial, for example:
+Completeness must be explicit. The current importer distinguishes:
 
 ```text
 PARTIAL_SESSION_SLICE
+  oldest observed page still has_previous_page=true
+
+COMPLETE_EXPOSED_CONVERSATION
+  oldest observed page has_previous_page=false
 ```
 
+`COMPLETE_EXPOSED_CONVERSATION` is scoped to the conversation history exposed by the captured source. It does not imply completeness across other chats, deleted history, inaccessible branches, or provider state that was never exposed.
+
 Search miss over incomplete coverage remains `UNKNOWN`.
+
+## Multi-page provenance
+
+For paginated artifacts, import preserves each captured payload page with:
+
+```text
+capture sequence
+member name
+start/end cursor
+has_previous_page / has_next_page
+message count
+time bounds when available
+```
+
+Messages retain links back to their source payload page(s). Identical repeated `message_id` objects may be deduplicated; conflicting duplicates are a hard import failure.
 
 ## Privacy
 

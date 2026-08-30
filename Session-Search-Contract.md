@@ -25,6 +25,7 @@ ordinal/order
 author/role
 content type
 source timestamp where available
+source payload page provenance
 search scope
 ```
 
